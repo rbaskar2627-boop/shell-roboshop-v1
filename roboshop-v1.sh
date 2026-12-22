@@ -19,4 +19,9 @@ instance_id=$(aws ec2 run-instances \
 )
 
 echo "$instance ID: $instance_id"
+
+if [ $instance != "frontend" ]; then
+
+else
+
 done
