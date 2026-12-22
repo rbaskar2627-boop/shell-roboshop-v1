@@ -10,11 +10,11 @@ do
 echo "creating instance: $instance"
 
 instance_id=$(aws ec2 run-instances \
-    --image-id ami-0055977a6e828a4f4 \
-    --instance-type t3.micro \
+    --image-id $ami-id \
+    --instance-type $instance_type \
     --security-groups "roboshop-common" "roboshop-$instance"\
-    --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]"
-	--query "Instances[0].InstanceId" \
+    --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
+	--query 'Instances[0].InstanceId' \
     --output text
 )
 
